@@ -2,60 +2,493 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
-    />
-    <title>FEEDBACK-LENS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FEEDBACK-LENS — Customer Feedback Analysis System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css"
     />
-    <style>
-      html,
-      body,
-      #root {
-        margin: 0;
-        padding: 0;
-        height: 100%;
-        background-color: #101817;
-        color: #daf1de;
-        font-family: "Inter", "Segoe UI", sans-serif;
-      }
-    </style>
+    <link rel="stylesheet" href="./assets/styles.css" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+      defer
+    ></script>
+    <script src="./assets/app.js" defer></script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module">
-      import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js";
+    <div id="mobile-backdrop" class="mobile-backdrop" aria-hidden="true"></div>
 
-      mount(
-        {
-          requirements: ["plotly"],
-          entrypoint: "app.py",
-          files: {
-            "app.py": { url: "./FEEDBACK-LENS/app.py" },
-            "feedback.json": { url: "./FEEDBACK-LENS/feedback.json" },
-            "modules/__init__.py": { url: "./FEEDBACK-LENS/modules/__init__.py" },
-            "modules/analytics.py": { url: "./FEEDBACK-LENS/modules/analytics.py" },
-            "modules/feedback_form.py": { url: "./FEEDBACK-LENS/modules/feedback_form.py" },
-            "modules/management.py": { url: "./FEEDBACK-LENS/modules/management.py" },
-            "modules/priorities.py": { url: "./FEEDBACK-LENS/modules/priorities.py" },
-            "modules/storage.py": { url: "./FEEDBACK-LENS/modules/storage.py" },
-            "modules/ui_helpers.py": { url: "./FEEDBACK-LENS/modules/ui_helpers.py" },
-          },
-          streamlitConfig: {
-            "theme.base": "dark",
-            "theme.primaryColor": "#8EB69B",
-            "theme.backgroundColor": "#101817",
-            "theme.secondaryBackgroundColor": "#191F1D",
-            "theme.textColor": "#DAF1DE",
-            "theme.font": "sans serif",
-          },
-        },
-        document.getElementById("root")
-      );
-    </script>
+    <div class="app-shell">
+      <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+        <div class="sidebar-top">
+          <div class="brand-row">
+            <div>
+              <div class="brand-mark">FEEDBACK<span>-LENS</span></div>
+              <div class="brand-caption">CUSTOMER FEEDBACK SYSTEM</div>
+            </div>
+            <button
+              id="close-sidebar-btn"
+              class="icon-btn mobile-only"
+              type="button"
+              aria-label="Close navigation"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div class="nav-divider"></div>
+
+          <div class="nav-label">NAVIGATION</div>
+          <nav class="nav-list" id="nav-list">
+            <button class="nav-item active" data-page="dashboard" type="button">
+              <span class="nav-icon">⌂</span>
+              <span>Dashboard</span>
+            </button>
+            <button class="nav-item" data-page="submit" type="button">
+              <span class="nav-icon">✎</span>
+              <span>Submit Feedback</span>
+            </button>
+            <button class="nav-item" data-page="manage" type="button">
+              <span class="nav-icon">▤</span>
+              <span>Manage Feedback</span>
+            </button>
+            <button class="nav-item" data-page="analytics" type="button">
+              <span class="nav-icon">◷</span>
+              <span>Analytics</span>
+            </button>
+            <button class="nav-item" data-page="priority" type="button">
+              <span class="nav-icon">⚑</span>
+              <span>Priority &amp; Export</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="storage-card">
+            <div class="storage-title">
+              <span class="live-dot"></span> Instant Local Sync
+            </div>
+            <p class="storage-desc">
+              Changes save automatically in your browser. Reset anytime to original
+              demo records.
+            </p>
+            <button id="reset-demo-btn" class="btn btn-ghost btn-sm" type="button">
+              ↺ Reset Demo Data
+            </button>
+          </div>
+          <div class="sidebar-footer">
+            FEEDBACK-LENS<br />
+            Customer Feedback Analysis System
+          </div>
+        </div>
+      </aside>
+
+      <div class="main-wrapper">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              id="open-sidebar-btn"
+              class="icon-btn mobile-only"
+              type="button"
+              aria-label="Open navigation"
+            >
+              ☰
+            </button>
+            <div class="breadcrumb" id="topbar-title">Dashboard</div>
+          </div>
+          <div class="topbar-actions">
+            <button id="topbar-export-btn" class="btn btn-secondary btn-sm" type="button">
+              ↓ Export CSV
+            </button>
+            <button id="topbar-submit-btn" class="btn btn-primary btn-sm" type="button">
+              + New Feedback
+            </button>
+          </div>
+        </header>
+
+        <main class="main-content" id="main-content">
+          <!-- DASHBOARD PAGE -->
+          <section id="page-dashboard" class="page active">
+            <div class="hero">
+              <div class="hero-content">
+                <div class="hero-badge">
+                  <span class="live-dot"></span> Real-Time Customer Insights
+                </div>
+                <h1>FEEDBACK-LENS</h1>
+                <p>
+                  Collect, manage, prioritize, and analyze customer feedback with
+                  instant interactive analytics.
+                </p>
+              </div>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-goto="submit" type="button">
+                  ✎ Submit Feedback
+                </button>
+                <button class="btn btn-secondary" data-goto="analytics" type="button">
+                  ◷ View Analytics
+                </button>
+              </div>
+            </div>
+
+            <div class="metrics-grid metrics-5" id="dashboard-metrics"></div>
+
+            <div class="section-divider"></div>
+
+            <div class="dashboard-split">
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Latest Customer Feedback</h2>
+                    <p class="panel-subtitle">Recently submitted customer responses</p>
+                  </div>
+                  <button class="btn btn-ghost btn-sm" data-goto="manage" type="button">
+                    View All →
+                  </button>
+                </div>
+                <div id="latest-feedback-list" class="feedback-card-list"></div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Rating Distribution</h2>
+                    <p class="panel-subtitle">Customer ratings across all feedback</p>
+                  </div>
+                </div>
+                <div class="chart-box chart-box-md">
+                  <canvas id="chart-dashboard-ratings"></canvas>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SUBMIT FEEDBACK PAGE -->
+          <section id="page-submit" class="page">
+            <div class="page-head">
+              <div>
+                <h1>Submit Feedback</h1>
+                <p class="page-subtitle">
+                  Share product, service, delivery, or app experience feedback.
+                </p>
+              </div>
+            </div>
+
+            <div class="submit-layout">
+              <form id="feedback-form" class="panel form-panel" novalidate>
+                <h2 class="panel-title">Tell us about your experience</h2>
+                <p class="panel-subtitle">
+                  All fields marked below are validated before saving.
+                </p>
+
+                <div class="form-grid">
+                  <div class="field-group">
+                    <label for="input-name">Your name</label>
+                    <input
+                      id="input-name"
+                      type="text"
+                      maxlength="80"
+                      placeholder="Enter your name"
+                      required
+                    />
+                  </div>
+
+                  <div class="field-group">
+                    <label for="input-category">Feedback category</label>
+                    <select id="input-category">
+                      <option value="Product Quality">Product Quality</option>
+                      <option value="Food Quality">Food Quality</option>
+                      <option value="Customer Service">Customer Service</option>
+                      <option value="Delivery">Delivery</option>
+                      <option value="Pricing">Pricing</option>
+                      <option value="Website/App">Website/App</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label>Your rating</label>
+                  <div class="rating-picker" id="rating-picker" role="radiogroup" aria-label="Rating">
+                    <button type="button" class="rate-pill" data-rating="1">1 · Very Poor</button>
+                    <button type="button" class="rate-pill" data-rating="2">2 · Poor</button>
+                    <button type="button" class="rate-pill" data-rating="3">3 · Average</button>
+                    <button type="button" class="rate-pill" data-rating="4">4 · Good</button>
+                    <button type="button" class="rate-pill active" data-rating="5">5 · Excellent</button>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <div class="label-row">
+                    <label for="input-comment">Your feedback</label>
+                    <span class="char-count" id="comment-char-count">0 / 2000</span>
+                  </div>
+                  <textarea
+                    id="input-comment"
+                    rows="5"
+                    maxlength="2000"
+                    placeholder="What went well? What could we improve?"
+                    required
+                  ></textarea>
+                </div>
+
+                <div id="form-feedback-msg" class="inline-alert" hidden></div>
+
+                <button class="btn btn-primary btn-block" type="submit">
+                  Submit Feedback
+                </button>
+              </form>
+
+              <aside class="panel info-aside">
+                <h2 class="panel-title">Auto-Classification Rules</h2>
+                <p class="panel-subtitle">
+                  Every submission is automatically tagged and routed.
+                </p>
+                <div class="rule-list">
+                  <div class="rule-item">
+                    <span class="badge badge-high">High Priority</span>
+                    <span>Ratings 1–2 · Negative Sentiment</span>
+                  </div>
+                  <div class="rule-item">
+                    <span class="badge badge-medium">Medium Priority</span>
+                    <span>Rating 3 · Neutral Sentiment</span>
+                  </div>
+                  <div class="rule-item">
+                    <span class="badge badge-low">Low Priority</span>
+                    <span>Ratings 4–5 · Positive Sentiment</span>
+                  </div>
+                </div>
+                <div class="section-divider"></div>
+                <p class="muted-note">
+                  New records start with status <strong>New</strong> and receive an
+                  auto-generated ID (e.g., <code>FB041</code>) with today's date.
+                </p>
+              </aside>
+            </div>
+          </section>
+
+          <!-- MANAGE FEEDBACK PAGE -->
+          <section id="page-manage" class="page">
+            <div class="page-head">
+              <div>
+                <h1>Feedback Management</h1>
+                <p class="page-subtitle">
+                  Search feedback, monitor complaints, and manage follow-up actions.
+                </p>
+              </div>
+            </div>
+
+            <div class="metrics-grid metrics-3" id="manage-metrics"></div>
+
+            <div class="section-divider"></div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Search and Filters</h2>
+                  <p class="panel-subtitle" id="manage-result-count">Showing 0 of 0 records</p>
+                </div>
+                <button id="clear-filters-btn" class="btn btn-ghost btn-sm" type="button">
+                  Clear Filters
+                </button>
+              </div>
+
+              <div class="filters-grid">
+                <div class="field-group field-span-2">
+                  <label for="filter-search">Search by ID, name, category or comment</label>
+                  <input
+                    id="filter-search"
+                    type="search"
+                    placeholder="Type a name, feedback ID or keyword..."
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="filter-rating">Rating</label>
+                  <select id="filter-rating">
+                    <option value="All">All</option>
+                    <option value="1">1 Star</option>
+                    <option value="2">2 Stars</option>
+                    <option value="3">3 Stars</option>
+                    <option value="4">4 Stars</option>
+                    <option value="5">5 Stars</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="filter-category">Category</label>
+                  <select id="filter-category">
+                    <option value="All">All</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="filter-status">Status</label>
+                  <select id="filter-status">
+                    <option value="All">All</option>
+                    <option value="New">New</option>
+                    <option value="Under Review">Under Review</option>
+                    <option value="Resolved">Resolved</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="filter-priority">Priority</label>
+                  <select id="filter-priority">
+                    <option value="All">All</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="filter-attention">Needs Attention</label>
+                  <select id="filter-attention">
+                    <option value="All">All</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="filter-sort">Sort by date</label>
+                  <select id="filter-sort">
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="manage-split">
+              <div class="panel table-panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Customer Feedback</h2>
+                    <p class="panel-subtitle">Click any row to inspect and update it</p>
+                  </div>
+                </div>
+                <div id="manage-table-container" class="table-wrap"></div>
+              </div>
+
+              <div class="panel inspector-panel" id="record-inspector">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Manage Record</h2>
+                    <p class="panel-subtitle">Select or switch a feedback record</p>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="inspector-select-id">Choose a feedback record</label>
+                  <select id="inspector-select-id"></select>
+                </div>
+                <div id="inspector-body"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ANALYTICS PAGE -->
+          <section id="page-analytics" class="page">
+            <div class="page-head">
+              <div>
+                <h1>Analytics</h1>
+                <p class="page-subtitle">
+                  Rating trends, sentiment breakdown, and category weakness detection.
+                </p>
+              </div>
+            </div>
+
+            <div class="metrics-grid metrics-4" id="analytics-metrics"></div>
+
+            <div class="section-divider"></div>
+
+            <div class="charts-two-col">
+              <div class="panel">
+                <h2 class="panel-title">Rating Distribution</h2>
+                <div class="chart-box chart-box-md">
+                  <canvas id="chart-analytics-ratings"></canvas>
+                </div>
+              </div>
+              <div class="panel">
+                <h2 class="panel-title">Average Rating by Category</h2>
+                <div class="chart-box chart-box-md">
+                  <canvas id="chart-analytics-categories"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="charts-two-col">
+              <div class="panel">
+                <h2 class="panel-title">Customer Sentiment</h2>
+                <div class="chart-box chart-box-md">
+                  <canvas id="chart-analytics-sentiment"></canvas>
+                </div>
+              </div>
+              <div class="panel">
+                <h2 class="panel-title">Category Weakness Analysis</h2>
+                <div id="weakness-summary"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2 class="panel-title">Category Comparison</h2>
+              <p class="panel-subtitle">Ranked from highest to lowest average rating</p>
+              <div id="category-comparison-table" class="table-wrap"></div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Feedback Trend Tracker</h2>
+                  <p class="panel-subtitle" id="trend-observation"></p>
+                </div>
+                <span id="trend-badge" class="badge"></span>
+              </div>
+              <div class="metrics-grid metrics-3" id="trend-metrics"></div>
+              <div class="charts-two-col">
+                <div class="chart-box chart-box-md">
+                  <canvas id="chart-trend-volume"></canvas>
+                </div>
+                <div class="chart-box chart-box-md">
+                  <canvas id="chart-trend-rating"></canvas>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PRIORITY & EXPORT PAGE -->
+          <section id="page-priority" class="page">
+            <div class="page-head">
+              <div>
+                <h1>Complaint Priority &amp; Export</h1>
+                <p class="page-subtitle">
+                  Automatic complaint triage and one-click CSV/JSON export.
+                </p>
+              </div>
+              <div class="topbar-actions">
+                <button id="download-json-btn" class="btn btn-secondary" type="button">
+                  ↓ Download JSON
+                </button>
+                <button id="download-csv-btn" class="btn btn-primary" type="button">
+                  ↓ Download Feedback CSV
+                </button>
+              </div>
+            </div>
+
+            <div class="metrics-grid metrics-3" id="priority-metrics"></div>
+
+            <div class="section-divider"></div>
+
+            <div class="priority-tabs" id="priority-tabs">
+              <button class="tab-pill active" data-priority="All" type="button">All Priorities</button>
+              <button class="tab-pill" data-priority="High" type="button">High (1–2 ★)</button>
+              <button class="tab-pill" data-priority="Medium" type="button">Medium (3 ★)</button>
+              <button class="tab-pill" data-priority="Low" type="button">Low (4–5 ★)</button>
+            </div>
+
+            <div id="priority-sections" class="priority-sections"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
   </body>
 </html>
