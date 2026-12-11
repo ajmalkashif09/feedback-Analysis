@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <title>FEEDBACK-LENS</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css"
+    />
+    <style>
+      html,
+      body,
+      #root {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background-color: #101817;
+        color: #daf1de;
+        font-family: "Inter", "Segoe UI", sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js";
+
+      mount(
+        {
+          requirements: ["plotly"],
+          entrypoint: "app.py",
+          files: {
+            "app.py": { url: "./FEEDBACK-LENS/app.py" },
+            "feedback.json": { url: "./FEEDBACK-LENS/feedback.json" },
+            "modules/__init__.py": { url: "./FEEDBACK-LENS/modules/__init__.py" },
+            "modules/analytics.py": { url: "./FEEDBACK-LENS/modules/analytics.py" },
+            "modules/feedback_form.py": { url: "./FEEDBACK-LENS/modules/feedback_form.py" },
+            "modules/management.py": { url: "./FEEDBACK-LENS/modules/management.py" },
+            "modules/priorities.py": { url: "./FEEDBACK-LENS/modules/priorities.py" },
+            "modules/storage.py": { url: "./FEEDBACK-LENS/modules/storage.py" },
+            "modules/ui_helpers.py": { url: "./FEEDBACK-LENS/modules/ui_helpers.py" },
+          },
+          streamlitConfig: {
+            "theme.base": "dark",
+            "theme.primaryColor": "#8EB69B",
+            "theme.backgroundColor": "#101817",
+            "theme.secondaryBackgroundColor": "#191F1D",
+            "theme.textColor": "#DAF1DE",
+            "theme.font": "sans serif",
+          },
+        },
+        document.getElementById("root")
+      );
+    </script>
+  </body>
+</html>
