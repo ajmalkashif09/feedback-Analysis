@@ -1,0 +1,595 @@
+[
+    {
+        "id": "FB001",
+        "name": "Ajmal",
+        "category": "Pricing",
+        "rating": 2,
+        "comment": "Hidden charges added at the final step",
+        "date": "2026-11-20",
+        "status": "Resolved",
+        "needs_attention": false
+    },
+    {
+        "id": "FB002",
+        "name": "Ajmal",
+        "category": "Food Quality",
+        "rating": 5,
+        "comment": "Hygienic packing and great taste",
+        "date": "2026-11-20",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB003",
+        "name": "Ajmal",
+        "category": "Customer Service",
+        "rating": 2,
+        "comment": "Had to call three times to get a refund update",
+        "date": "2026-11-20",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB004",
+        "name": "Rahul Kumar",
+        "category": "Product Quality",
+        "rating": 5,
+        "comment": "Excellent product, build quality is top notch",
+        "date": "2026-11-13",
+        "status": "Under Review"
+    },
+    {
+        "id": "FB006",
+        "name": "Rahul Kumar",
+        "category": "Delivery",
+        "rating": 4,
+        "comment": "Delivered on schedule, no issues",
+        "date": "2026-11-13",
+        "status": "New"
+    },
+    {
+        "id": "FB007",
+        "name": "Priya Sharma",
+        "category": "Website/App",
+        "rating": 4,
+        "comment": "Search feature works well",
+        "date": "2026-11-20",
+        "status": "Under Review",
+        "needs_attention": true
+    },
+    {
+        "id": "FB008",
+        "name": "Sneha Verma",
+        "category": "Food Quality",
+        "rating": 2,
+        "comment": "Vegetables were stale and rice was undercooked",
+        "date": "2026-11-08",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB009",
+        "name": "Sneha Verma",
+        "category": "Delivery",
+        "rating": 5,
+        "comment": "Delivered one day before the expected date",
+        "date": "2026-11-08",
+        "status": "New"
+    },
+    {
+        "id": "FB010",
+        "name": "Sneha Verma",
+        "category": "Customer Service",
+        "rating": 4,
+        "comment": "Staff was polite and helpful",
+        "date": "2026-11-08",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB011",
+        "name": "Amit Singh",
+        "category": "Pricing",
+        "rating": 2,
+        "comment": "Too expensive compared to other stores",
+        "date": "2026-11-01",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB012",
+        "name": "Amit Singh",
+        "category": "Product Quality",
+        "rating": 3,
+        "comment": "Quality is average for the price",
+        "date": "2026-11-01",
+        "status": "Under Review"
+    },
+    {
+        "id": "FB013",
+        "name": "Amit Singh",
+        "category": "Delivery",
+        "rating": 3,
+        "comment": "Two days delay but item was intact",
+        "date": "2026-11-01",
+        "status": "New"
+    },
+    {
+        "id": "FB014",
+        "name": "Neha Gupta",
+        "category": "Pricing",
+        "rating": 4,
+        "comment": "Reasonable pricing for the quality",
+        "date": "2026-11-18",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB015",
+        "name": "Rohan Das",
+        "category": "Product Quality",
+        "rating": 2,
+        "comment": "Stitching came apart on first use",
+        "date": "2026-10-30",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB016",
+        "name": "Rohan Das",
+        "category": "Customer Service",
+        "rating": 3,
+        "comment": "Response was okay but a bit slow",
+        "date": "2026-10-30",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB017",
+        "name": "Pooja Yadav",
+        "category": "Food Quality",
+        "rating": 2,
+        "comment": "Food was cold and bland",
+        "date": "2026-10-19",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB018",
+        "name": "Pooja Yadav",
+        "category": "Website/App",
+        "rating": 4,
+        "comment": "Clean design, easy to find products",
+        "date": "2026-10-19",
+        "status": "New"
+    },
+    {
+        "id": "FB019",
+        "name": "Vikash Raj",
+        "category": "Website/App",
+        "rating": 5,
+        "comment": "Checkout process was quick and simple",
+        "date": "2026-10-18",
+        "status": "New"
+    },
+    {
+        "id": "FB020",
+        "name": "Anjali Kumari",
+        "category": "Pricing",
+        "rating": 4,
+        "comment": "Festival offers were really useful",
+        "date": "2026-10-19",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB021",
+        "name": "Anjali Kumari",
+        "category": "Product Quality",
+        "rating": 2,
+        "comment": "Product stopped working after two weeks",
+        "date": "2026-10-19",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB022",
+        "name": "Sandeep Mishra",
+        "category": "Delivery",
+        "rating": 5,
+        "comment": "Super fast delivery, delivery person was courteous",
+        "date": "2026-10-24",
+        "status": "New",
+        "needs_attention": true
+    },
+    {
+        "id": "FB023",
+        "name": "Sandeep Mishra",
+        "category": "Customer Service",
+        "rating": 5,
+        "comment": "Support team solved my issue within minutes",
+        "date": "2026-10-24",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB024",
+        "name": "Ritu Sinha",
+        "category": "Food Quality",
+        "rating": 3,
+        "comment": "Taste was okay but a little oily",
+        "date": "2026-11-21",
+        "status": "New"
+    },
+    {
+        "id": "FB025",
+        "name": "Arjun Prasad",
+        "category": "Website/App",
+        "rating": 5,
+        "comment": "Order tracking page is very clear",
+        "date": "2026-11-10",
+        "status": "New"
+    },
+    {
+        "id": "FB026",
+        "name": "Arjun Prasad",
+        "category": "Food Quality",
+        "rating": 4,
+        "comment": "Fresh ingredients and good packaging",
+        "date": "2026-11-10",
+        "status": "Under Review"
+    },
+    {
+        "id": "FB027",
+        "name": "Kavita Jha",
+        "category": "Pricing",
+        "rating": 1,
+        "comment": "Price changed at checkout, very misleading",
+        "date": "2026-10-13",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB028",
+        "name": "Manish Tiwari",
+        "category": "Product Quality",
+        "rating": 4,
+        "comment": "Very good quality, works as described",
+        "date": "2026-11-18",
+        "status": "Under Review"
+    },
+    {
+        "id": "FB029",
+        "name": "Manish Tiwari",
+        "category": "Customer Service",
+        "rating": 3,
+        "comment": "Issue resolved but took too many follow-ups",
+        "date": "2026-11-18",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB030",
+        "name": "Manish Tiwari",
+        "category": "Delivery",
+        "rating": 1,
+        "comment": "Order arrived 10 days late",
+        "date": "2026-11-18",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB031",
+        "name": "Divya Pandey",
+        "category": "Product Quality",
+        "rating": 5,
+        "comment": "Better than expected, will buy again",
+        "date": "2026-10-22",
+        "status": "New"
+    },
+    {
+        "id": "FB032",
+        "name": "Divya Pandey",
+        "category": "Website/App",
+        "rating": 3,
+        "comment": "Good layout but too many pop-ups",
+        "date": "2026-10-22",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB033",
+        "name": "Divya Pandey",
+        "category": "Customer Service",
+        "rating": 1,
+        "comment": "Rude behaviour from the support executive",
+        "date": "2026-10-22",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB034",
+        "name": "Faizan Ali",
+        "category": "Pricing",
+        "rating": 3,
+        "comment": "Average pricing, nothing special",
+        "date": "2026-11-09",
+        "status": "Under Review"
+    },
+    {
+        "id": "FB035",
+        "name": "Faizan Ali",
+        "category": "Food Quality",
+        "rating": 1,
+        "comment": "Found a hair in the food, very unhygienic",
+        "date": "2026-11-09",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB036",
+        "name": "Simran Kaur",
+        "category": "Delivery",
+        "rating": 1,
+        "comment": "Order never arrived, still waiting for a refund",
+        "date": "2026-11-15",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB037",
+        "name": "Deepak Chauhan",
+        "category": "Website/App",
+        "rating": 1,
+        "comment": "Payment page failed three times",
+        "date": "2026-11-20",
+        "status": "New"
+    },
+    {
+        "id": "FB038",
+        "name": "Deepak Chauhan",
+        "category": "Pricing",
+        "rating": 5,
+        "comment": "Great value for money",
+        "date": "2026-11-20",
+        "status": "Under Review"
+    },
+    {
+        "id": "FB039",
+        "name": "Deepak Chauhan",
+        "category": "Food Quality",
+        "rating": 3,
+        "comment": "Decent food but portion was small",
+        "date": "2026-11-20",
+        "status": "Under Review"
+    },
+    {
+        "id": "FB040",
+        "name": "Nisha Rani",
+        "category": "Delivery",
+        "rating": 3,
+        "comment": "Delivery was fine but tracking was not updated",
+        "date": "2026-10-13",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB041",
+        "name": "Nisha Rani",
+        "category": "Product Quality",
+        "rating": 4,
+        "comment": "Good finishing, packaging was also nice",
+        "date": "2026-10-13",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB042",
+        "name": "Nisha Rani",
+        "category": "Customer Service",
+        "rating": 5,
+        "comment": "Excellent follow-up and clear communication",
+        "date": "2026-10-13",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB043",
+        "name": "Aman Kumar",
+        "category": "Pricing",
+        "rating": 5,
+        "comment": "Best deal I found, price was unbeatable",
+        "date": "2026-11-09",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB044",
+        "name": "Aman Kumar",
+        "category": "Product Quality",
+        "rating": 1,
+        "comment": "Received a damaged item with scratches",
+        "date": "2026-11-09",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB045",
+        "name": "Shweta Singh",
+        "category": "Delivery",
+        "rating": 4,
+        "comment": "On time delivery with safe packaging",
+        "date": "2026-10-20",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB046",
+        "name": "Shweta Singh",
+        "category": "Food Quality",
+        "rating": 5,
+        "comment": "Food was fresh, hot and delicious",
+        "date": "2026-10-20",
+        "status": "Under Review"
+    },
+    {
+        "id": "FB047",
+        "name": "Shweta Singh",
+        "category": "Website/App",
+        "rating": 5,
+        "comment": "App is smooth and very easy to use",
+        "date": "2026-10-20",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB048",
+        "name": "Harsh Raj",
+        "category": "Customer Service",
+        "rating": 5,
+        "comment": "Very friendly agent, great experience",
+        "date": "2026-11-06",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB049",
+        "name": "Harsh Raj",
+        "category": "Delivery",
+        "rating": 2,
+        "comment": "Package was delivered to the wrong address",
+        "date": "2026-11-06",
+        "status": "Under Review"
+    },
+    {
+        "id": "FB050",
+        "name": "Harsh Raj",
+        "category": "Food Quality",
+        "rating": 5,
+        "comment": "Amazing flavour, best biryani I have had",
+        "date": "2026-11-06",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB051",
+        "name": "Komal Devi",
+        "category": "Customer Service",
+        "rating": 4,
+        "comment": "Quick reply on chat support",
+        "date": "2026-11-09",
+        "status": "Under Review"
+    },
+    {
+        "id": "FB052",
+        "name": "Komal Devi",
+        "category": "Product Quality",
+        "rating": 5,
+        "comment": "Material feels premium and durable",
+        "date": "2026-11-09",
+        "status": "New"
+    },
+    {
+        "id": "FB053",
+        "name": "Ravi Shankar",
+        "category": "Website/App",
+        "rating": 2,
+        "comment": "App crashes when I open the cart",
+        "date": "2026-10-26",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB054",
+        "name": "Ravi Shankar",
+        "category": "Pricing",
+        "rating": 4,
+        "comment": "Fair price and good discounts",
+        "date": "2026-10-26",
+        "status": "Under Review"
+    },
+    {
+        "id": "FB055",
+        "name": "Meera Joshi",
+        "category": "Customer Service",
+        "rating": 1,
+        "comment": "Nobody replied to my complaint for a week",
+        "date": "2026-11-01",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB056",
+        "name": "Meera Joshi",
+        "category": "Product Quality",
+        "rating": 3,
+        "comment": "Works fine but looks different from photos",
+        "date": "2026-11-01",
+        "status": "New"
+    },
+    {
+        "id": "FB057",
+        "name": "Meera Joshi",
+        "category": "Food Quality",
+        "rating": 4,
+        "comment": "Tasty meal with good portion size",
+        "date": "2026-11-01",
+        "status": "Under Review"
+    },
+    {
+        "id": "FB058",
+        "name": "Irfan Khan",
+        "category": "Delivery",
+        "rating": 2,
+        "comment": "Box was torn and wet when it arrived",
+        "date": "2026-11-17",
+        "status": "Resolved"
+    },
+    {
+        "id": "FB059",
+        "name": "Irfan Khan",
+        "category": "Website/App",
+        "rating": 3,
+        "comment": "Website works but loads slowly",
+        "date": "2026-11-17",
+        "status": "Under Review"
+    },
+    {
+        "id": "FB060",
+        "name": "Irfan Khan",
+        "category": "Pricing",
+        "rating": 3,
+        "comment": "Price is okay but delivery charges are high",
+        "date": "2026-11-17",
+        "status": "New"
+    },
+    {
+        "id": "FB061",
+        "name": "nk",
+        "category": "Product Quality",
+        "rating": 3,
+        "comment": "average product quality",
+        "date": "2026-12-05",
+        "status": "New"
+    },
+    {
+        "id": "FB062",
+        "name": "dj",
+        "category": "Product Quality",
+        "rating": 5,
+        "comment": "best product quality",
+        "date": "2026-12-06",
+        "status": "New",
+        "needs_attention": false
+    },
+    {
+        "id": "FB063",
+        "name": "ravi",
+        "category": "Product Quality",
+        "rating": 3,
+        "comment": "average product",
+        "date": "2026-12-06",
+        "status": "New",
+        "needs_attention": false
+    },
+    {
+        "id": "FB064",
+        "name": "rohan",
+        "category": "Product Quality",
+        "rating": 2,
+        "comment": "product quality was bad",
+        "date": "2026-12-06",
+        "status": "New",
+        "needs_attention": false
+    },
+    {
+        "id": "FB065",
+        "name": "rajveer singh",
+        "category": "Pricing",
+        "rating": 3,
+        "comment": "prices are too high.",
+        "date": "2026-12-07",
+        "status": "Under Review",
+        "needs_attention": true
+    },
+    {
+        "id": "FB066",
+        "name": "ajeeth",
+        "category": "Product Quality",
+        "rating": 5,
+        "comment": "great product",
+        "date": "2026-12-07",
+        "status": "New",
+        "needs_attention": false
+    }
+]
